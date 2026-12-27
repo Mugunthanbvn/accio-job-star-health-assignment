@@ -8,6 +8,12 @@ services:
     environment:
       SEED_DEMO: ${SEED_DEMO:-true}
       EVAL_HOOK_ENABLED: ${EVAL_HOOK_ENABLED:-false}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_STRUCTURE: ${LLM_STRUCTURE:-true}
+      LLM_VISION: ${LLM_VISION:-false}
     restart: unless-stopped
 volumes:
   claims-data:
