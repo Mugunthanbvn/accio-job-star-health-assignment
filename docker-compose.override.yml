@@ -1,0 +1,5 @@
+# Loaded automatically by a plain "docker compose up" to open the app on localhost:8000.
+# Hosted platforms that use only docker-compose.yml route through their own proxy instead.
+services:
+  claims:
+    ports: ["8000:8000"]

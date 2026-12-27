@@ -2,7 +2,7 @@
 services:
   claims:
     build: .
-    ports: ["8000:8000"]
+    expose: ["8000"]  # host port is in docker-compose.override.yml
     volumes: ["claims-data:/data"]
     env_file: [{ path: .env, required: false }]
     environment:
