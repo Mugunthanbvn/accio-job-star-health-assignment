@@ -1,0 +1,109 @@
+{
+ "rules": "2026 only",
+ "gold": {
+  "claims": 20,
+  "field_f1": 1.0,
+  "payable_exact": 20,
+  "payable_average_error": 0,
+  "decision_right": 20,
+  "misses": []
+ },
+ "new": {
+  "claims": 10,
+  "field_f1": 1.0,
+  "payable_exact": 4,
+  "payable_average_error": 3318.7,
+  "decision_right": 7,
+  "misses": [
+   {
+    "claim": "NEW01",
+    "expected": [
+     "approve",
+     22000
+    ],
+    "got": [
+     "partial",
+     17688
+    ]
+   },
+   {
+    "claim": "NEW02",
+    "expected": [
+     "approve",
+     53200
+    ],
+    "got": [
+     "partial",
+     51600
+    ]
+   },
+   {
+    "claim": "NEW03",
+    "expected": [
+     "partial",
+     34000
+    ],
+    "got": [
+     "approve",
+     40000
+    ]
+   },
+   {
+    "claim": "NEW04",
+    "expected": [
+     "partial",
+     35000
+    ],
+    "got": [
+     "partial",
+     40000
+    ]
+   },
+   {
+    "claim": "NEW05",
+    "expected": [
+     "partial",
+     21000
+    ],
+    "got": [
+     "partial",
+     24000
+    ]
+   },
+   {
+    "claim": "NEW06",
+    "expected": [
+     "partial",
+     37125
+    ],
+    "got": [
+     "partial",
+     23850
+    ]
+   }
+  ]
+ },
+ "new_by_group": {
+  "day-care": "2/4",
+  "non-network": "0/2",
+  "both": "0/2",
+  "before cut-off": "2/2"
+ },
+ "claim_type_right": 4,
+ "fraud": {
+  "planted": 8,
+  "caught": 8,
+  "false_alarms": [],
+  "missed": [],
+  "claims": 70
+ },
+ "seconds_per_step": {
+  "Getting files": 0.0,
+  "Reading pages": 3.72,
+  "Getting policy from core system": 0.0,
+  "Checking and calculating": 0.66,
+  "Matching policy clauses": 0.0
+ },
+ "rupees_per_claim_ai": 0.0,
+ "ai_tokens": 0
+}

@@ -46,7 +46,7 @@ export default function ClaimView({ id, officer, ai }) {
             const f = r.fields[key]
             return (
               <div key={key}><dt>{label}</dt><dd>
-                {f ? <button className="source" onClick={() => show(f.page, f.box)}>{String(f.value)} <small>p{f.page}{f.conf < 70 ? ', check' : ''}</small></button> : <span className="soft">Not found</span>}
+                {f ? <button className="source" onClick={() => show(f.page, f.box)}>{String(f.value)} <small>p{f.page}{f.estimated ? ', estimate' : f.conf < 70 ? ', check' : ''}</small></button> : <span className="soft">Not found</span>}
               </dd></div>
             )
           })}
@@ -154,7 +154,7 @@ function DecisionBox({ claim, officer, reload }) {
     <div className="decide">
       <h2>Your decision</h2>
       <div className="row">
-        <button className="main" disabled={busy} onClick={() => send({ action: 'approve' })}>Accept: {DECISION[r.decision]}, {money(r.payable_amount)}</button>
+        <button className="main" disabled={busy} onClick={() => send({ action: 'approve' })}>{r.decision === 'query' ? 'Send back as a query' : `Accept: ${DECISION[r.decision]}, ${money(r.payable_amount)}`}</button>
         <button onClick={() => setOpen(!open)} aria-expanded={open}>Override</button>
       </div>
       {open && (

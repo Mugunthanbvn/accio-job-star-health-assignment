@@ -296,6 +296,12 @@ def assess(claim: dict, pages: list[dict], policy: dict) -> dict:
     flags = {k: v for k, v in flags.items() if v}
 
     room = next((b["fields"]["room"] for b in bills if "room" in b["fields"]), {})
+    estimate = None
+    if discharge and discharge < admission and room.get("days"):
+        # The printed date cannot be right. The room days on the bill give the best estimate; the flag stays.
+        printed, discharge = discharge, admission + timedelta(days=room["days"])
+        estimate = f"Documents say discharged {printed}. {discharge} is an estimate from {room['days']} room day(s) on the bill"
+        fields["discharge_date"] |= dict(value=str(discharge), estimated=True)
     facts = rules.ClaimFacts(
         plan=policy["Plan"], sum_insured=int(float(policy["SumInsured"])), policy_start=date.fromisoformat(policy["FirstPolicyStartDate"]),
         age=age, admission=admission, discharge=discharge,
@@ -318,7 +324,7 @@ def assess(claim: dict, pages: list[dict], policy: dict) -> dict:
     if doubts and result["decision"] != "query":
         result["decision"] = "query"
         result["reason"] = "; ".join(doubts) + "; " + result["reason"]
-    result["notes"] += doubts
+    result["notes"] += doubts + ([estimate] if estimate else [])
     return dict(base, **result, flags=flags, fraud_flags=list(flags),
                 facts=dict(diagnosis=facts.diagnosis, procedure=facts.procedure, age=age, admission=str(admission),
                            discharge=str(discharge), policy_start=str(facts.policy_start), sum_insured=facts.sum_insured,

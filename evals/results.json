@@ -1,0 +1,42 @@
+{
+ "rules": "by admission date",
+ "gold": {
+  "claims": 20,
+  "field_f1": 1.0,
+  "payable_exact": 20,
+  "payable_average_error": 0,
+  "decision_right": 20,
+  "misses": []
+ },
+ "new": {
+  "claims": 10,
+  "field_f1": 1.0,
+  "payable_exact": 10,
+  "payable_average_error": 0,
+  "decision_right": 10,
+  "misses": []
+ },
+ "new_by_group": {
+  "day-care": "4/4",
+  "non-network": "2/2",
+  "both": "2/2",
+  "before cut-off": "2/2"
+ },
+ "claim_type_right": 10,
+ "fraud": {
+  "planted": 8,
+  "caught": 8,
+  "false_alarms": [],
+  "missed": [],
+  "claims": 70
+ },
+ "seconds_per_step": {
+  "Getting files": 0.01,
+  "Reading pages": 4.6,
+  "Getting policy from core system": 0.0,
+  "Checking and calculating": 0.72,
+  "Matching policy clauses": 0.0
+ },
+ "rupees_per_claim_ai": 0.0,
+ "ai_tokens": 0
+}

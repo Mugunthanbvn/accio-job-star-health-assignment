@@ -1,0 +1,13 @@
+# On-prem install: docker compose up -d --build, then open http://localhost:8000
+services:
+  claims:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["claims-data:/data"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      SEED_DEMO: ${SEED_DEMO:-true}
+      EVAL_HOOK_ENABLED: ${EVAL_HOOK_ENABLED:-false}
+    restart: unless-stopped
+volumes:
+  claims-data:
