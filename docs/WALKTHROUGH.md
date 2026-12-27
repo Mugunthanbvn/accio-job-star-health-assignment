@@ -15,6 +15,7 @@ rules engine works out the amount. An officer approves or overrides, and the dec
 2. **`ocr.py`**: `straighten()` cuts off the table around a photo and fixes the tilt. `read_lines()` runs Tesseract.
 3. **`extract.py`**: `classify()` finds the page type. `parse_page()` picks out fields and bill lines. `problems()` says what is
    missing, which decides if the page is read again.
+   If that fails, **`ai_reader.py`** asks the AI to point at the right lines. `is_printed()` drops anything not on the page.
 4. **`fraud.py`**: four checks, each needing proof from every reading.
 5. **`pipeline.py`**: `process()` runs the steps. `assess()` joins fields, checks and rules. `run_one()` handles retries.
    `push_one()` sends a decision and checks it.
@@ -48,7 +49,8 @@ A claim admitted on 31 Dec 2026 gets the old rules even if we process it in Febr
 
 **How do you avoid false fraud alarms?** Three readings of the page. One reading that fits is enough to drop the flag.
 
-**What does the AI do?** It explains the clauses and answers questions about one claim. Its quotes are checked against
+**What does the AI do?** It is a backup reader for pages our code cannot make sense of, and it can only copy what is
+printed. It also explains the clauses and answers questions about one claim. Its quotes are checked against
 the policy text.
 
 **What is weakest?** No real sign-in yet, and it was only tested on bills in this style. The 5% line between "approve" and

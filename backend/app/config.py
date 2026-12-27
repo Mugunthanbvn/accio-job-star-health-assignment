@@ -31,5 +31,6 @@ CORE_PASSWORD = os.getenv("CORE_PASSWORD", "starr-sandbox")  # public sandbox va
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "").rstrip("/")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "")
+LLM_STRUCTURE = flag("LLM_STRUCTURE", "true")  # may the text of an unclear page be sent to the AI model?
 LLM_VISION = flag("LLM_VISION")               # may page images be sent to the AI model?
 LLM_RUPEES_PER_1K_TOKENS = float(os.getenv("LLM_RUPEES_PER_1K_TOKENS", "0"))

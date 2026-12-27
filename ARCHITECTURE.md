@@ -33,7 +33,7 @@ Every automatic and human step is written to the audit log.
 | Page reading | `ocr.py`, `extract.py` | Text with positions, page type, fields |
 | Rules | `rules.py`, `clauses.py` | Amounts, reasons, clause text |
 | Fraud | `fraud.py` | Four checks |
-| AI helper | `llm.py` | Notes, chat, optional reading of hard pages |
+| AI helper | `llm.py`, `ai_reader.py` | Notes, chat, and a backup reader for unclear pages |
 | Core system | `core_soap.py` | Sessions, retries, safe repeats |
 | Flow | `pipeline.py` | Queue, retries, outbox |
 | Web API | `main.py` | Test hook and officer screen |
@@ -44,6 +44,11 @@ Every automatic and human step is written to the audit log.
 **What we kept away from the AI.** Every rupee, every date rule and every fraud flag. These need the same answer every
 time and must be explainable to a regulator. The AI explains a result and may point out a clause to look at.
 It cannot change an amount. A quote that is not word for word in the policy is thrown away.
+
+**AI as a backup reader.** Our own patterns read every page first, up to three times. Only if a needed field is missing, the
+bill does not add up, or the page type is unclear, the page's text goes to the AI. It may only copy: a value that is not
+printed on the line it names is dropped. It can add a missed line but not change or remove one we read, so it cannot hide
+a wrong total. The officer sees which values the AI read. `LLM_STRUCTURE=false` turns this off.
 
 **How an officer can trust a number.** Each bill line shows its amount, the reason and the clause. Clicking a value
 shows the exact spot on the page. If something could not be read, the claim goes to an officer instead of being guessed.
@@ -80,10 +85,10 @@ These should be confirmed with Starr Health.
 
 - The app, database and files run on one server, meant for an Indian region or Starr's own data centre
   (`docker compose up`).
-- OCR runs on that same server. Page images are not sent anywhere for reading.
+- OCR runs on that same server. Page images are not sent anywhere unless `LLM_VISION` is turned on.
 - The AI helper is optional. For the notes it gets the diagnosis, ages, dates and bill lines, but no name or policy number.
-  The officer chat does send the page text, and `LLM_VISION` sends page images. **With real claims, all three must use a
-  model hosted in India.**
+  The officer chat and the backup reader send page text, which includes the name. `LLM_VISION` sends page images.
+  **With real claims, all of these must use a model hosted in India.**
 - The public demo uses made-up claims only. If it runs on a host outside India, that is acceptable for the demo and not
   for real claims.
 

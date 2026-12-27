@@ -14,7 +14,7 @@ from urllib.parse import urljoin, urlparse
 
 import httpx
 
-from . import config, core_soap, db, extract, fraud, llm, ocr, rules
+from . import ai_reader, config, core_soap, db, extract, fraud, llm, ocr, rules
 
 pool = ThreadPoolExecutor(config.PAGE_WORKERS, thread_name_prefix="page")
 side = ThreadPoolExecutor(4, thread_name_prefix="side")
@@ -121,6 +121,13 @@ def read_page(image, everything: bool = False) -> dict:
         if score == 0 and not everything:
             break
     best["reads"] = [values for kind, values in reads if kind == best["kind"]]
+    better = ai_reader.improve(best, best["lines"])
+    if better is not best:
+        if better["kind"] != best["kind"]:
+            better["reads"] = []
+        if flat(better) != flat(best):   # the AI-assisted reading counts as one more reading in the fraud checks
+            better["reads"] = better["reads"] + [flat(better)]
+        best = better
     missing = [f for f in best["issues"] if f in extract.NEEDED[best["kind"]]]
     if missing and best["kind"] in ("bill", "discharge"):
         for name, value in llm.read_fields(image, missing).items():
@@ -209,7 +216,7 @@ def pick(pages: list[dict], name: str, kinds: list[str]) -> dict | None:
         for page in pages:
             field = page["fields"].get(name) if page["kind"] == kind else None
             if field:
-                return dict(value=field["value"], page=page["number"], box=field["box"], conf=field["conf"])
+                return dict(value=field["value"], page=page["number"], box=field["box"], conf=field["conf"], by=field.get("by"))
     return None
 
 
@@ -312,6 +319,10 @@ def assess(claim: dict, pages: list[dict], policy: dict) -> dict:
     result = rules.adjudicate(facts)
     for line, item in zip(result["lines"], items):
         line.update(page=item["page"], box=item["box"])
+
+    by_ai = [n.replace("_", " ") for n, f in fields.items() if f and f.get("by") == "ai"] + [i["name"] for i in items if i.get("by") == "ai"]
+    if by_ai:
+        result["notes"].append(f"Read by AI, please check on the page: {', '.join(by_ai)}")
 
     doubts = [f"Could not read: {', '.join(missing)}"] if missing else []
     if "impossible_dates" not in flags:

@@ -31,10 +31,10 @@
   "claims": 70
  },
  "seconds_per_step": {
-  "Getting files": 0.01,
-  "Reading pages": 4.6,
+  "Getting files": 0.0,
+  "Reading pages": 3.68,
   "Getting policy from core system": 0.0,
-  "Checking and calculating": 0.72,
+  "Checking and calculating": 0.55,
   "Matching policy clauses": 0.0
  },
  "rupees_per_claim_ai": 0.0,

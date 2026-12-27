@@ -46,7 +46,7 @@ export default function ClaimView({ id, officer, ai }) {
             const f = r.fields[key]
             return (
               <div key={key}><dt>{label}</dt><dd>
-                {f ? <button className="source" onClick={() => show(f.page, f.box)}>{String(f.value)} <small>p{f.page}{f.estimated ? ', estimate' : f.conf < 70 ? ', check' : ''}</small></button> : <span className="soft">Not found</span>}
+                {f ? <button className="source" onClick={() => show(f.page, f.box)}>{String(f.value)} <small>p{f.page}{f.estimated ? ', estimate' : f.by === 'ai' ? ', read by AI' : f.conf < 70 ? ', check' : ''}</small></button> : <span className="soft">Not found</span>}
               </dd></div>
             )
           })}

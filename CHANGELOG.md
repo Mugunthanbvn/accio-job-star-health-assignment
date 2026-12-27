@@ -1,5 +1,11 @@
 # Changelog
 
+## 27 Dec 2026: AI as a backup reader
+
+- When our own code cannot read a page well, the AI helper points at the right lines of its text.
+- Every value is checked against the page before it is used, and the officer sees which values came from the AI.
+- Why: hospitals use many bill layouts, and fixed patterns cannot know them all.
+
 ## 27 Dec 2026: Starr Health change request for the 2027 policy year
 
 Both changes apply to claims **admitted on or after 1 Jan 2027**. Earlier admissions keep the old rules.
