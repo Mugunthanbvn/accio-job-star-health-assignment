@@ -379,9 +379,10 @@ def process(ref: str):
         result = assess(claim, pages, policy)
 
     timer.step("Matching policy clauses", 90)
-    result["ai"] = llm.explain(result["plan"], result["facts"], result) if result["facts"] else dict(source="off", points=[], concerns=[], tokens=0)
-    if result["ai"]["concerns"]:
-        result["notes"] += [f"AI suggests checking clause {c['clause']}: {c['text']}" for c in result["ai"]["concerns"]]
+    if result["facts"] and claim["source"] != "sample pack":
+        add_ai_note(result)
+    else:   # samples get a note only when an officer asks, to save the free AI calls
+        result["ai"] = dict(source="not asked", points=[], concerns=[], tokens=0)
     timer.step(None)
 
     with db.write() as con:
@@ -395,6 +396,11 @@ def process(ref: str):
                     (json.dumps(result, ensure_ascii=False), result["hospital"], db.now(), ref))
         db.audit(con, claim, "system", "claim_assessed", {k: result[k] for k in (
             "decision", "payable_amount", "claim_type", "rules_version", "fraud_flags", "clauses", "reason", "network")})
+
+
+def add_ai_note(result: dict):
+    result["ai"] = llm.explain(result["plan"], result["facts"], result)
+    result["notes"] += [f"AI suggests checking clause {c['clause']}: {c['text']}" for c in result["ai"]["concerns"]]
 
 
 def recalculate(ref: str) -> dict:

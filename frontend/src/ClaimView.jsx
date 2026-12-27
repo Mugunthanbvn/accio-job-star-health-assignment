@@ -69,7 +69,7 @@ export default function ClaimView({ id, officer, ai }) {
 
         <h2>Policy wording used</h2>
         {r.ai.points.map((p, i) => <p key={i}><b>AI note:</b> {p.text} <q>{p.quote}</q> (clause {p.clause})</p>)}
-        {r.ai.source !== 'ai' && <p className="soft">{r.ai.source === 'failed' ? 'The AI note could not be made.' : 'AI notes are off.'} The amounts do not depend on them.</p>}
+        {r.ai.source !== 'ai' && (ai ? <NoteButton id={id} reload={reload} /> : <p className="soft">AI notes are off. The amounts do not depend on them.</p>)}
         <ul className="clauses">
           {Object.entries(claim.clause_text).map(([n, text]) => <li key={n} id={'clause-' + n}><b>{n}</b> {text}</li>)}
         </ul>
@@ -83,6 +83,12 @@ export default function ClaimView({ id, officer, ai }) {
       <Pages pages={claim.pages} active={active} show={show} />
     </div>
   )
+}
+
+function NoteButton({ id, reload }) {
+  const [state, setState] = useState('')
+  const ask = () => { setState('busy'); api(`/claims/${id}/note`, { ask: true }).then(reload).then(() => setState(''), (e) => setState(e.message)) }
+  return <p><button disabled={state === 'busy'} onClick={ask}>{state === 'busy' ? 'Reading the policy…' : 'Explain with AI'}</button> {state && state !== 'busy' && <span className="error" role="alert">{state}</span>}</p>
 }
 
 function Clause({ n, text }) {

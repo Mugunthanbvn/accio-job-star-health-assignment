@@ -20,4 +20,5 @@ RUN useradd --create-home app && mkdir /data && chown app /data
 USER app
 ENV DATA_DIR=/data PORT=8000
 WORKDIR /srv/backend
+HEALTHCHECK --interval=20s --timeout=5s --start-period=60s CMD ["python3", "-c", "import os,urllib.request as u; u.urlopen('http://localhost:'+os.environ['PORT']+'/api/health')"]
 CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'"]

@@ -203,6 +203,24 @@ def set_network(ref: str, body: Network):
     return {"ok": True}
 
 
+@app.post("/api/claims/{ref}/note")
+def ai_note(ref: str):
+    claim = get_claim(ref)
+    result = json.loads(claim["result"] or "null")
+    if not result or not result["facts"]:
+        raise HTTPException(409, "There is nothing to explain for this claim yet")
+    if not llm.enabled():
+        raise HTTPException(503, "The AI helper is not set up")
+    if result["ai"]["source"] != "ai":
+        pipeline.add_ai_note(result)
+        if result["ai"]["source"] != "ai":
+            raise HTTPException(502, "The AI helper did not answer. Please try again in a minute")
+        with db.write() as con:
+            con.execute("UPDATE claims SET result=? WHERE id=? AND result=?", (json.dumps(result, ensure_ascii=False), ref, claim["result"]))
+            db.audit(con, claim, "system", "ai_note_added", dict(clauses=[p["clause"] for p in result["ai"]["points"]]))
+    return {"ok": True}
+
+
 class Question(BaseModel):
     question: str = Field(min_length=3, max_length=500)
 
