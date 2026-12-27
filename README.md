@@ -64,6 +64,9 @@ Settings are listed in [.env.example](.env.example).
 ## Check it
 
 ```bash
+pip install -r backend/requirements-dev.txt
+```
+```bash
 cd backend && python -m pytest
 ```
 ```bash
